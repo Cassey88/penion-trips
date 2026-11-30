@@ -357,6 +357,13 @@ function addEntry() {
 
 function exportCSV() {
   const rows = sorted();
+  const fname = "penion-drive-trips-" + todayISO() + ".csv";
+  if (window.AndroidBridge && window.AndroidBridge.saveCsv) {
+    const ok = window.AndroidBridge.saveCsv(fname, toCSV(rows));
+    if (ok) flash("Saved " + rows.length + (rows.length === 1 ? " trip" : " trips") + " to Downloads/" + fname);
+    else flash("Couldn't save the CSV file", true);
+    return;
+  }
   const blob = new Blob([toCSV(rows)], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
