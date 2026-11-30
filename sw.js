@@ -1,4 +1,4 @@
-const CACHE = "penion-trips-v1";
+const CACHE = "penion-trips-v2";
 const ASSETS = [
   "./",
   "./index.html",
