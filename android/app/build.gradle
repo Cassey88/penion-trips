@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+
+def runNo = (System.getenv("GITHUB_RUN_NUMBER") ?: "1") as Integer
+
+android {
+    namespace 'nz.cassey.peniontrips'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'nz.cassey.peniontrips'
+        minSdk 24
+        targetSdk 34
+        versionCode runNo
+        versionName "1.${runNo}"
+    }
+    signingConfigs {
+        fixed {
+            storeFile file('penion.keystore')
+            storePassword 'penion123'
+            keyAlias 'penion'
+            keyPassword 'penion123'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.fixed
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
